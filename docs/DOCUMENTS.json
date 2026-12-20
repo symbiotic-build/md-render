@@ -7,6 +7,11 @@
       "reason": "Preserved user guide."
     },
     {
+      "path": "SECURITY.md",
+      "kind": "other",
+      "reason": "Security vulnerability reporting policy, not a specification or design document."
+    },
+    {
       "path": "docs/design/collab-first-slice.md",
       "kind": "other",
       "reason": "Design record for md-collab's first slice; migrates into specifications at closeout."
