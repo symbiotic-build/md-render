@@ -39,7 +39,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: symbiotic-build/house-rules
-          ref: e8a17db0a3af83b597f1d313e0d9a2b4f688edd3
+          ref: c96d6f8680d5ea11e371a7cdb81ff205c90ec713
           path: .tmp/house-rules
       - uses: actions/setup-python@v6
         with:
@@ -48,6 +48,8 @@ jobs:
         run: |
           python -m venv .tmp/spec-docs-venv < /dev/null
           .tmp/spec-docs-venv/bin/python -m pip install --require-hashes --only-binary=:all: --no-deps -r .tmp/house-rules/skills/spec-writing/scripts/requirements.lock < /dev/null
+      - name: Check infrastructure identifiers
+        run: python3 -B .tmp/house-rules/scripts/check_public_infra_leaks.py --repo . < /dev/null
       - name: Check the specification and acceptance evidence
         run: |
           .tmp/spec-docs-venv/bin/python .tmp/house-rules/skills/spec-writing/scripts/spec_docs.py check --root . < /dev/null
