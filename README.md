@@ -104,9 +104,17 @@ Tests use a synthetic fixture corpus. Server tests need permission to bind local
 all tests run without external network access. Build first because lifecycle tests launch
 the compiled command.
 
+## Workspace packages
+
+- [`packages/md-collab`](packages/md-collab/README.md) — local sidebar review server and CLI for comments, questions, and decisions beside rendered Markdown pages. Annotations live in a separate git-backed store outside the documents' working tree, and `md-collab serve` binds to `127.0.0.1` with strict Host/Origin checks and zero remote requests.
+
 ## License
 
 Apache License 2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+## Security
+
+See [SECURITY.md](SECURITY.md) for reporting vulnerabilities.
 
 ## About
 
